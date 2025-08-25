@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اینفوگرافیک رزومه | ارشیا واحدی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Professional Blues & Golds -->
+    <!-- Application Structure Plan: The SPA is structured as a narrative journey, starting with a strong summary and key metrics to grab attention. It then flows chronologically through a visual timeline of professional experiences. Core competencies are grouped thematically for clarity. Research impact is visualized with a chart, and financial achievements are highlighted in a dedicated section. The structure is designed for a top-down, quick review by a busy executive, focusing on management and systematic improvement capabilities. -->
+    <!-- Visualization & Content Choices:
+        - Key Metrics -> Goal: Inform -> Big Number (HTML/CSS) -> Justification: Immediate impact for high-level summary.
+        - Professional Journey -> Goal: Organize/Change -> Vertical Timeline (HTML/CSS) -> Justification: Clearly shows career progression and growth over time.
+        - Core Competencies -> Goal: Organize -> Styled Cards with Icons (HTML/CSS + Unicode) -> Justification: Groups skills thematically for easy scanning.
+        - Publication Trend -> Goal: Change -> Bar Chart (Chart.js/Canvas) -> Justification: Visualizes research productivity over time.
+        - Financials -> Goal: Inform -> Styled List (HTML/CSS) -> Justification: Clearly and concisely presents key financial achievements like grants and awards.
+        - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .rtl {
+            direction: rtl;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 rtl">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl bg-white shadow-2xl rounded-2xl my-12">
+
+        <!-- Header Section -->
+        <header class="text-center mb-12 border-b-2 border-blue-600 pb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-blue-900">ارشیا واحدی، MD</h1>
+            <p class="text-xl md:text-2xl text-gray-600 mt-2">پزشک، پژوهشگر و نوآور در حوزه سلامت</p>
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4 text-sm text-gray-500">
+                <a href="https://ir.linkedin.com/in/arshia-vahedi" class="hover:text-blue-600 text-blue-700 font-semibold">https://ir.linkedin.com/in/arshia-vahedi | لینکدین</a>
+                <span>|</span>
+                <a href="https://scholar.google.com/citations?user=fGsLx-8AAAAJ" class="hover:text-blue-600 text-blue-700 font-semibold">https://scholar.google.com/citations?user=fGsLx-8AAAAJ | گوگل اسکالر</a>
+                <span>|</span>
+                <a href="https://researchgate.net/profile/Arshia-Vahedi-2" class="hover:text-blue-600 text-blue-700 font-semibold">https://researchgate.net/profile/Arshia-Vahedi-2 | ریسرچ‌گیت</a>
+                <span>|</span>
+                <a href="https://orcid.org/0000-0002-4288-6722" class="hover:text-blue-600 text-blue-700 font-semibold">https://orcid.org/0000-0002-4288-6722 | ارکید</a>
+            </div>
+        </header>
+
+        <!-- Professional Summary -->
+        <section class="mb-12 text-center">
+            <h2 class="text-3xl font-bold text-blue-800 mb-4">خلاصه حرفه‌ای</h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                پزشک، پژوهشگر و رهبری با بیش از یک دهه تجربه در بخش‌های بالینی، آکادمیک و مدیریت سازمانی. با سابقه اثبات‌شده در **مدیریت بحران**، هماهنگی تیم‌های چندرشته‌ای و بهینه‌سازی فرآیندهای اداری، به دنبال به‌کارگیری دانش گسترده خود در زمینه پزشکی و مدیریت برای **کمک به پیشرفت سیستماتیک، عملکردی و خلاقانه در نهادهای بزرگ درمانی و تحقیقاتی** هستم.
+            </p>
+        </section>
+
+        <!-- Key Metrics -->
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center mb-16">
+            <div class="bg-blue-50 p-6 rounded-xl shadow-md">
+                <p class="text-4xl font-bold text-blue-800">۱۵+</p>
+                <p class="text-lg text-gray-600 mt-2">مقاله علمی</p>
+            </div>
+            <div class="bg-blue-50 p-6 rounded-xl shadow-md">
+                <p class="text-4xl font-bold text-blue-800">~۳۰۰</p>
+                <p class="text-lg text-gray-600 mt-2">ارجاع علمی</p>
+            </div>
+            <div class="bg-blue-50 p-6 rounded-xl shadow-md">
+                <p class="text-4xl font-bold text-blue-800">۱۰+</p>
+                <p class="text-lg text-gray-600 mt-2">سال تجربه</p>
+            </div>
+            <div class="bg-blue-50 p-6 rounded-xl shadow-md">
+                <p class="text-4xl font-bold text-blue-800">$۳۵,۰۰۰+</p>
+                <p class="text-lg text-gray-600 mt-2">گرنت و سرمایه جذب‌شده</p>
+            </div>
+        </section>
+
+        <!-- Professional Journey Timeline -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-blue-800 mb-8 text-center">نقشه راه تجربیات حرفه‌ای</h2>
+            <div class="relative border-r-4 border-blue-200 pr-8">
+                <!-- Timeline Item: ONNRC -->
+                <div class="mb-12">
+                    <div class="absolute w-8 h-8 bg-blue-600 rounded-full -right-4 mt-1 border-4 border-white"></div>
+                    <p class="text-lg font-semibold text-blue-700">آوریل ۲۰۲۵ – تاکنون</p>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-1">بنیان‌گذار و مدیر، مرکز تحقیقاتی آنلاین علوم اعصاب (ONNRC)</h3>
+                    <ul class="list-disc list-inside text-md text-gray-600 mt-2 space-y-1">
+                        <li>پیشگامی در ایجاد پلتفرم مجازی جهانی برای پیشبرد تحقیقات علوم اعصاب.</li>
+                        <li>انجام تحقیقات مستقل با استفاده از روش‌های یادگیری عمیق، و نویسندگی یک مقاله بررسی همتراز و سه دست‌نویس اضافی.</li>
+                    </ul>
+                </div>
+                <!-- Timeline Item: Physician -->
+                <div class="mb-12">
+                    <div class="absolute w-8 h-8 bg-blue-600 rounded-full -right-4 mt-1 border-4 border-white"></div>
+                    <p class="text-lg font-semibold text-blue-700">سپتامبر ۲۰۲۲ – تاکنون</p>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-1">پزشک اورژانس و پزشک عمومی</h3>
+                    <ul class="list-disc list-inside text-md text-gray-600 mt-2 space-y-1">
+                        <li>ارائه مراقبت‌های پزشکی اضطراری به بیش از ۱۲۰ بیمار روزانه در دوران همه‌گیری کووید-۱۹.</li>
+                        <li>فعالیت به عنوان پزشک اورژانس در چندین بیمارستان بزرگ دانشگاهی، خصوصی و نیمه خصوصی.</li>
+                        <li>انجام پروسیجرهای حیاتی و مدیریت بیماران نوروپسیکیاتریک در مطب شخصی.</li>
+                    </ul>
+                </div>
+                <!-- Timeline Item: Postdoctoral Researcher -->
+                <div class="mb-12">
+                    <div class="absolute w-8 h-8 bg-blue-600 rounded-full -right-4 mt-1 border-4 border-white"></div>
+                    <p class="text-lg font-semibold text-blue-700">آوریل ۲۰۱۹ – مارس ۲۰۲۳</p>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-1">پژوهشگر پسادکتری</h3>
+                    <ul class="list-disc list-inside text-md text-gray-600 mt-2 space-y-1">
+                        <li>رهبری مطالعاتی که منجر به انتشار ۳ مقاله در مجلات معتبر شد.</li>
+                        <li>جمع‌آوری و تحلیل داده از بیش از ۴۰۰ مورد کووید-۱۹.</li>
+                        <li>شروع و دریافت گرنت دو پروژه تحقیقاتی نوین در زمینه بیماران تنفسی و تغییرات عملکردی مغز که به علت شروع اپیدمی کرونا نیمه تمام ماند.</li>
+                    </ul>
+                </div>
+                 <!-- Timeline Item: Student Research Committee -->
+                <div class="mb-12">
+                    <div class="absolute w-8 h-8 bg-blue-600 rounded-full -right-4 mt-1 border-4 border-white"></div>
+                    <p class="text-lg font-semibold text-blue-700">مه ۲۰۱۳ – اکتبر ۲۰۱۷</p>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-1">دبیر کمیته تحقیقات دانشجویی</h3>
+                    <ul class="list-disc list-inside text-md text-gray-600 mt-2 space-y-1">
+                        <li>رهبری استراتژیک منجر به افزایش ۸۰% در فعالیت‌های تحقیقاتی و رشد بیش از ۱۰۰۰% در اعضا.</li>
+                        <li>سازماندهی ۵ کنگره تحقیقاتی سالانه و تدریس در بیش از ۸۰ کارگاه آموزشی.</li>
+                    </ul>
+                </div>
+                <!-- Timeline Item: Red Crescent Committee -->
+                <div class="mb-12">
+                    <div class="absolute w-8 h-8 bg-blue-600 rounded-full -right-4 mt-1 border-4 border-white"></div>
+                    <p class="text-lg font-semibold text-blue-700">۲۰۱۶ – ۲۰۱۸</p>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-1">دبیر کمیته هلال احمر</h3>
+                    <ul class="list-disc list-inside text-md text-gray-600 mt-2 space-y-1">
+                        <li>مدیریت فعالیت‌های دانشجویی و داوطلبانه.</li>
+                        <li>سازماندهی کمپین‌های جمع‌آوری کمک و رویدادهای خدماتی.</li>
+                    </ul>
+                </div>
+                <!-- Timeline Item: Robotics Society -->
+                <div class="mb-12">
+                    <div class="absolute w-8 h-8 bg-blue-600 rounded-full -right-4 mt-1 border-4 border-white"></div>
+                    <p class="text-lg font-semibold text-blue-700">۲۰۰۹ – ۲۰۱۷</p>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-1">بنیان‌گذار و مدیر، انجمن روباتیک پیشگامان عصر نوین (MAP)</h3>
+                    <ul class="list-disc list-inside text-md text-gray-600 mt-2 space-y-1">
+                        <li>تأسیس یک سازمان غیردولتی و جذب بیش از ۱۰,۰۰۰ دلار بودجه.</li>
+                        <li>کسب رتبه اول در مسابقات ملی روباتیک.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advanced Education & Certifications -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-blue-800 mb-8 text-center">آموزش‌های پیشرفته و گواهینامه‌های کلیدی</h2>
+            <div class="bg-blue-50 p-8 rounded-xl shadow-inner">
+                <ul class="space-y-4 text-lg text-gray-700">
+                    <li class="flex items-start"><span class="text-amber-500 font-bold text-2xl mr-2">★</span><div><strong>گواهینامه اصول حقوق و قوانین حوزه سلامت، USA:</strong> از دانشگاه پنسیلوانیا از طریق Coursera. این دوره به بررسی ویژگی‌های سیستم سلامت آمریکا، نقش حقوق اداری و استانداردهای قانونی در مراقبت‌های پزشکی می‌پردازد.</div></li>
+                    <li class="flex items-start"><span class="text-amber-500 font-bold text-2xl mr-2">★</span><div><strong>گواهینامه مدیریت مراکز پزشکی:</strong> از دانشگاه جانز هاپکینز، بالتیمور، مریلند، آمریکا. تکمیل دوره‌هایی در مدیریت منابع انسانی، کیفیت و ایمنی، داده و پرونده‌های الکترونیکی و چرخه درآمد.</div></li>
+                    <li class="flex items-start"><span class="text-amber-500 font-bold text-2xl mr-2">★</span><div><strong>گواهینامه NeuroAI و علوم اعصاب محاسباتی:</strong> از آکادمی نورومچ (Neuromatch Academy). با تمرکز بر مدل‌سازی و الگوریتم‌های پیشرفته.</div></li>
+                    <li class="flex items-start"><span class="text-amber-500 font-bold text-2xl mr-2">★</span><div><strong>گواهینامه علوم اعصاب پزشکی:</strong> از دانشگاه دوک، دوره ۱۲ هفته‌ای با کسب نمره ۹۳.۱%.</div></li>
+                    <li class="flex items-start"><span class="text-amber-500 font-bold text-2xl mr-2">★</span><div><strong>گواهینامه تخصصی پردازش سیگنال دیجیتال:</strong> از مدرسه پلی‌تکنیک فدرال لوزان (EPFL)، سوئیس. با نمره ۸۶.۴۸% و تمرکز بر فیلترینگ دیجیتال و DSP.</div></li>
+                    <li class="flex items-start"><span class="text-amber-500 font-bold text-2xl mr-2">★</span><div><strong>گواهینامه TCPS 2: CORE ۲۰۲۲:</strong> دوره اخلاق تحقیق از موسسات تحقیقات بهداشت کانادا (CIHR)، تضمین‌کننده بالاترین استانداردهای اخلاقی.</div></li>
+                    <li class="flex items-start"><span class="text-amber-500 font-bold text-2xl mr-2">★</span><div><strong>دیپلم عصب‌شناسی و ابزار دقیق عصبی:</strong> از آلیسون (Alison)، دوره آنلاین.</div></li>
+                    <li class="flex items-start"><span class="text-amber-500 font-bold text-2xl mr-2">★</span><div><strong>گواهینامه حرفه‌ای علوم داده:</strong> توسط KNIME، زوریخ، سوئیس. کسب گواهینامه برای تحلیل داده‌های پیچیده.</div></li>
+                    <li class="flex items-start"><span class="text-amber-500 font-bold text-2xl mr-2">★</span><div><strong>دوره علوم اعصاب محاسباتی:</strong> از دانشگاه واشنگتن، سیاتل، آمریکا.</div></li>
+                    <li class="flex items-start"><span class="text-amber-500 font-bold text-2xl mr-2">★</span><div><strong>دوره آمار در پژوهش‌های روانشناختی:</strong> از انجمن روانشناسی آمریکا (APA)، واشنگتن دی‌سی، آمریکا.</div></li>
+                    <li class="flex items-start"><span class="text-amber-500 font-bold text-2xl mr-2">★</span><div><strong>دوره مدل‌سازی و شبیه‌سازی با Simulink:</strong> از MathWorks، ناتیک، ماساچوست، آمریکا.</div></li>
+                    <li class="flex items-start"><span class="text-amber-500 font-bold text-2xl mr-2">★</span><div><strong>دوره مدیریت فرآیندهای کسب‌وکار در سازمان‌های بهداشتی:</strong> از دانشگاه راتگرز، نیوجرسی، آمریکا.</div></li>
+                     <li class="flex items-start"><span class="text-amber-500 font-bold text-2xl mr-2">★</span><div><strong>برنامه‌نویسی C و الگوریتم‌ها در رباتیک:</strong> از انجمن روباتیک پیشگامان عصر نوین، زاهدان، ایران.</div></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Research Impact -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-blue-800 mb-8 text-center">روند انتشارات و تأثیر پژوهشی</h2>
+            <div class="bg-white p-4 md:p-8 rounded-2xl shadow-xl">
+                <div class="chart-container">
+                    <canvas id="publicationsChart"></canvas>
+                </div>
+                <p class="text-center mt-4 text-gray-600">نمودار فوق روند انتشار مقالات علمی را در سال‌های مختلف نشان می‌دهد.</p>
+            </div>
+        </section>
+
+        <!-- Publications List -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-blue-800 mb-8 text-center">مقالات منتشر شده یا در حال انتشار</h2>
+            <div class="bg-white p-6 rounded-xl shadow-lg" dir="ltr">
+                <ul class="space-y-4">
+                     <li>
+                        <h3 class="font-bold text-xl text-blue-900">Large infratentorial cystic oligodendroglioma in a pregnant patient: A case report of a rare presentation and literature review</h3>
+                        <p class="text-gray-700">Journal: Clinical Case Reports, 2022 (Citations: 1)</p>
+                    </li>
+                    <li>
+                        <h3 class="font-bold text-xl text-blue-900">Therapeutic Approaches in Movement Disorders: A Narrative Review</h3>
+                        <p class="text-gray-700">Journal: Brain Science Advances, 2025</p>
+                    </li>
+                    <li>
+                        <h3 class="font-bold text-xl text-blue-900">Cognitive Reserve and Synaptic Plasticity: Unraveling the Brain's Adaptive Capacity in Alzheimer's Disease</h3>
+                        <p class="text-gray-700">Journal: Open Access Journal of Clinical Pathology Research, 2025</p>
+                    </li>
+                    <li>
+                        <h3 class="font-bold text-xl text-blue-900">Gamma oscillations in neurodegenerative diseases: A pathophysiological significance and therapeutic potential</h3>
+                        <p class="text-gray-700">Journal: The Egyptian Journal of Neurology, Psychiatry and Neurosurgery, 2025 (Peer-reviewed)</p>
+                    </li>
+                    <li>
+                        <h3 class="font-bold text-xl text-blue-900">Generative adversarial networks for enhancing EEG functional connectivity analysis in neuroscience</h3>
+                        <p class="text-gray-700">Journal: eNeuro, 2025 (Peer-reviewed)</p>
+                    </li>
+                    <li>
+                        <h3 class="font-bold text-xl text-blue-900">The association of perinatal and postnatal factors and cognitive development of healthy toddlers</h3>
+                        <p class="text-gray-700">Journal: Journal of Comprehensive Pediatrics, 2024</p>
+                    </li>
+                    <li>
+                        <h3 class="font-bold text-xl text-blue-900">Evaluation of the effects of intravenous immunoglobulin (IVIg) on the management of severe COVID-19 cases...</h3>
+                        <p class="text-gray-700">Journal: International Immunopharmacology, 2021 (Citations: 109)</p>
+                    </li>
+                    <li>
+                        <h3 class="font-bold text-xl text-blue-900">The effect of high-dose corticosteroid prescription on patients with COVID-19...</h3>
+                        <p class="text-gray-700">Journal: European Journal of Pharmacology, 2021 (Citations: 106)</p>
+                    </li>
+                    <li>
+                        <h3 class="font-bold text-xl text-blue-900">Clinical features and outcomes of ICU patients with COVID-19 infection in Tehran, Iran...</h3>
+                        <p class="text-700">Journal: Tanaffos, 2020 (Citations: 19)</p>
+                    </li>
+                     <li>
+                        <h3 class="font-bold text-xl text-blue-900">Serum Levels of Selenium and Zinc in Patients with Breast Cancer: A Case-Control Study</h3>
+                        <p class="text-gray-700">Journal: International Journal of Cancer Management, December 2017</p>
+                    </li>
+                    <li>
+                        <h3 class="font-bold text-xl text-blue-900">Analyzing the awareness of nurses in relation to the prevention of hospital-acquired infections</h3>
+                        <p class="text-gray-700">Journal: Zahedan’s teaching hospitals, September 2016</p>
+                    </li>
+                    <li>
+                        <h3 class="font-bold text-xl text-blue-900">Rituximab for refractory subcutaneous Sweet's syndrome in chronic lymphocytic leukemia: A case report</h3>
+                        <p class="text-gray-700">Journal: Not Specified, December 2015</p>
+                    </li>
+                     <li>
+                        <h3 class="font-bold text-xl text-blue-900">Prevalence of Intestinal Parasites in Medical Diagnostic Laboratories, Zahedan University of Medical Sciences-Iran</h3>
+                        <p class="text-gray-700">Journal: International Journal of Current Microbiology and Applied Sciences, January 2015</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Grants and Awards -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-blue-800 mb-8 text-center">جوایز و گرنت‌های مالی</h2>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <ul class="space-y-4">
+                    <li><p class="text-gray-700"><strong>گرنت تحقیقاتی CRDRC (۲۰۱۹):</strong> ۱۲,۰۰۰ دلار</p></li>
+                    <li><p class="text-gray-700"><strong>گرنت تحقیقاتی CRDRC (۲۰۱۹):</strong> ۵,۰۰۰ دلار</p></li>
+                    <li><p class="text-gray-700"><strong>گرنت تحقیقاتی ZAUMS (۲۰۱۵-۲۰۱۷):</strong> ۷۰۰ دلار</p></li>
+                    <li><p class="text-gray-700"><strong>گرنت تحقیقاتی کمیته تحقیقات دانشجویی (۳ پروژه):</strong> ۱,۵۰۰ دلار</p></li>
+                    <li><p class="text-gray-700"><strong>گرنت تحقیقاتی کمیته تحقیقات دانشجویی:</strong> ۵,۹۰۰ دلار</p></li>
+                    <li><p class="text-gray-700"><strong>گرنت تحقیقاتی کمیته تحقیقات دانشجویی:</strong> ۸۰۰ دلار</p></li>
+                    <li><p class="text-gray-700"><strong>تأمین سرمایه برای انجمن روباتیک (MAP):</strong> بیش از ۱۰,۰۰۰ دلار</p></li>
+                    <li class="pt-4 border-t-2 border-gray-200"><p class="text-gray-700"><strong>مدال طلا در نهمین المپیاد علمی ملی (۲۰۱۶):</strong> ≈ ۱۷۵ دلار</p></li>
+                    <li><p class="text-gray-700"><strong>بهترین دانشجوی پژوهشگر دانشگاه (۲۰۱۵ و ۲۰۱۴):</strong> ۴۰ دلار در هر سال</p></li>
+                    <li><p class="text-gray-700"><strong>مدال طلا در مسابقات روباتیک (۲۰۰۹):</strong> ≈ ۲۵۰ دلار</p></li>
+                    <li><p class="text-gray-700"><strong>رتبه برتر فرهنگی دانشگاه (۲۰۱۲):</strong> ۴۵ دلار</p></li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Key Points -->
+        <section>
+            <h2 class="text-3xl font-bold text-blue-800 mb-8 text-center">نکات کلیدی</h2>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <ul class="space-y-4 text-lg text-gray-700">
+                    <li class="flex items-start"><span class="text-blue-600 font-bold text-2xl mr-2">✔️</span><div><strong>مهارت‌های چندگانه:</strong> ترکیبی بی‌نظیر از تخصص بالینی، پژوهشی و مدیریتی که توانایی رهبری و نوآوری در محیط‌های پیچیده را نشان می‌دهد.</div></li>
+                    <li class="flex items-start"><span class="text-blue-600 font-bold text-2xl mr-2">✔️</span><div><strong>رهبری اثبات‌شده:</strong> سابقه موفقیت در تأسیس و مدیریت تیم‌ها و سازمان‌های مختلف، از انجمن روباتیک تا کمیته تحقیقات دانشجویی.</div></li>
+                    <li class="flex items-start"><span class="text-blue-600 font-bold text-2xl mr-2">✔️</span><div><strong>توانایی جذب سرمایه:</strong> تجربه گسترده در جذب گرنت‌ها و بودجه‌های مالی برای پیشبرد پروژه‌ها و سازمان‌ها.</div></li>
+                    <li class="flex items-start"><span class="text-blue-600 font-bold text-2xl mr-2">✔️</span><div><strong>نوآوری و پژوهش:</strong> فعالیت فعال در تحقیقات علوم اعصاب محاسباتی و هوش مصنوعی، که نشان‌دهنده علاقه به نوآوری و آینده‌پژوهی در حوزه سلامت است.</div></li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const publicationData = {
+            labels: ['۲۰۱۵', '۲۰۱۶', '۲۰۱۷', '۲۰۲۰', '۲۰۲۱', '۲۰۲۲', '۲۰۲۴', '۲۰۲۵'],
+            datasets: [{
+                label: 'تعداد مقالات منتشر شده',
+                data: [2, 1, 1, 1, 2, 1, 1, 3],
+                backgroundColor: 'rgba(2, 82, 203, 0.7)',
+                borderColor: 'rgba(2, 82, 203, 1)',
+                borderWidth: 2,
+                borderRadius: 8,
+                hoverBackgroundColor: 'rgba(255, 166, 0, 0.8)'
+            }]
+        };
+
+        const config = {
+            type: 'bar',
+            data: publicationData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: '#0d47a1',
+                        titleFont: {
+                            family: 'Vazirmatn',
+                            size: 16,
+                        },
+                        bodyFont: {
+                            family: 'Vazirmatn',
+                            size: 14,
+                        },
+                        rtl: true,
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'تعداد مقالات',
+                            font: {
+                                family: 'Vazirmatn',
+                                size: 16,
+                                weight: 'bold'
+                            }
+                        },
+                        ticks: {
+                            font: {
+                                family: 'Vazirmatn'
+                            }
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'سال انتشار',
+                            font: {
+                                family: 'Vazirmatn',
+                                size: 16,
+                                weight: 'bold'
+                            }
+                        },
+                        ticks: {
+                            font: {
+                                family: 'Vazirmatn'
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const publicationsChart = new Chart(
+            document.getElementById('publicationsChart'),
+            config
+        );
+    </script>
+</body>
+</html>
